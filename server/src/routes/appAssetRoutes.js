@@ -37,6 +37,25 @@ import {
   SITE_IMG_LOGO_SILVER,
   SITE_IMG_MARK_LOGO_MARK,
 } from "../assets/siteImageAssets.js";
+import {
+  ICON_IMG_MAN,
+  ICON_IMG_WOMAN,
+  ICON_IMG_KIDS,
+  ICON_IMG_UNISEX,
+  ICON_IMG_WATCH,
+  ICON_IMG_SUNGLASSES,
+  ICON_IMG_HANDBAG,
+  ICON_IMG_WALLET,
+  ICON_IMG_SMARTPHONE,
+  ICON_IMG_CHARGER,
+  ICON_IMG_POWERBANK,
+  ICON_IMG_HEADPHONES,
+  ICON_IMG_PHONECASE,
+  ICON_IMG_PHONEHOLDER,
+  ICON_IMG_TSHIRT,
+  ICON_IMG_HOODIE,
+  ICON_IMG_SNEAKERS,
+} from "../assets/iconImgAssets.js";
 
 // Binary assets (Android APKs, PWA icons) ship inside this repo as base64
 // text embedded in JS modules (server/src/assets/*Assets.js) — the
@@ -164,6 +183,25 @@ const DESIGN_IMAGES = {
   "logo-mark.png": { buffer: decode(SITE_IMG_LOGO_MARK), type: "image/png" },
   "logo-silver.png": { buffer: decode(SITE_IMG_LOGO_SILVER), type: "image/png" },
   "mark-logo-mark.png": { buffer: decode(SITE_IMG_MARK_LOGO_MARK), type: "image/png" },
+  // Subcategory chip icons (Flaticon / Magnific, white recolour) —
+  // served under flat icon-*.png names on the same route.
+  "icon-man.png": { buffer: decode(ICON_IMG_MAN), type: "image/png" },
+  "icon-woman.png": { buffer: decode(ICON_IMG_WOMAN), type: "image/png" },
+  "icon-kids.png": { buffer: decode(ICON_IMG_KIDS), type: "image/png" },
+  "icon-unisex.png": { buffer: decode(ICON_IMG_UNISEX), type: "image/png" },
+  "icon-watch.png": { buffer: decode(ICON_IMG_WATCH), type: "image/png" },
+  "icon-sunglasses.png": { buffer: decode(ICON_IMG_SUNGLASSES), type: "image/png" },
+  "icon-handbag.png": { buffer: decode(ICON_IMG_HANDBAG), type: "image/png" },
+  "icon-wallet.png": { buffer: decode(ICON_IMG_WALLET), type: "image/png" },
+  "icon-smartphone.png": { buffer: decode(ICON_IMG_SMARTPHONE), type: "image/png" },
+  "icon-charger.png": { buffer: decode(ICON_IMG_CHARGER), type: "image/png" },
+  "icon-powerbank.png": { buffer: decode(ICON_IMG_POWERBANK), type: "image/png" },
+  "icon-headphones.png": { buffer: decode(ICON_IMG_HEADPHONES), type: "image/png" },
+  "icon-phonecase.png": { buffer: decode(ICON_IMG_PHONECASE), type: "image/png" },
+  "icon-phoneholder.png": { buffer: decode(ICON_IMG_PHONEHOLDER), type: "image/png" },
+  "icon-tshirt.png": { buffer: decode(ICON_IMG_TSHIRT), type: "image/png" },
+  "icon-hoodie.png": { buffer: decode(ICON_IMG_HOODIE), type: "image/png" },
+  "icon-sneakers.png": { buffer: decode(ICON_IMG_SNEAKERS), type: "image/png" },
 };
 router.get("/design-img/:file", (req, res) => {
   const entry = DESIGN_IMAGES[req.params.file];

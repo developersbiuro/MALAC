@@ -1,14 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
-  Baby, BatteryCharging, Briefcase, ChevronDown, Crown, Grip, Headphones,
-  LayoutGrid, PlugZap, ShieldCheck, Shirt, Smartphone, Tag,
-  User, Users, Wallet, Watch, Glasses, Zap,
+  ChevronDown, Crown, LayoutGrid, Tag, Zap,
 } from "lucide-react";
 import api from "../api/client.js";
 import ProductCard from "../components/ProductCard.jsx";
 import { HERO_SILK } from "../assets/hero.js";
 import { LOGO_MARK } from "../assets/logoMark.js";
+import {
+  ICON_MAN, ICON_WOMAN, ICON_KIDS, ICON_UNISEX, ICON_WATCH, ICON_SUNGLASSES,
+  ICON_HANDBAG, ICON_WALLET, ICON_SMARTPHONE, ICON_CHARGER, ICON_POWERBANK,
+  ICON_HEADPHONES, ICON_PHONECASE, ICON_PHONEHOLDER, ICON_TSHIRT, ICON_HOODIE,
+  ICON_SNEAKERS,
+} from "../assets/catIcons.js";
 import { useSeo } from "../utils/seo.js";
 import { usePublicSettings } from "../utils/usePublicSettings.js";
 
@@ -26,40 +30,30 @@ const SORT_OPTIONS = [
   { value: "popular", label: "Most Sold" },
 ];
 
-// Woman figure icon in Lucide's stroke style (Abdullah, 2026-11-29):
-// the Women subcategory chip showed Sparkles while Men showed a person
-// (User) — "mens ka sahi hai, women ka sahi kro". Lucide has no female
-// figure, so this draws one with the same 24-grid / round-cap stroke
-// language as User: head, A-line dress, legs.
-function WomanIcon({ size = 24, strokeWidth = 2, className }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-      <circle cx="12" cy="4.9" r="2.5" />
-      <path d="M12 7.8 8 16.4h8L12 7.8Z" />
-      <path d="M10.1 16.4 9.4 21.4" />
-      <path d="M13.9 16.4 14.6 21.4" />
-    </svg>
-  );
-}
-
+// Subcategory chip icons (Abdullah, 2026-11-29): proper icons from
+// Flaticon (Magnific outline set, white recolour — assets/catIcons.js)
+// for EVERY subcategory. Before this, unmatched names fell back to a
+// generic price-tag (Clothing / Shoes / Winter Collection all showed a
+// tag) and Women showed Sparkles next to Men's person icon.
 function iconFor(name) {
   const n = (name || "").toLowerCase();
-  if (n.includes("women")) return WomanIcon;
-  if (n.includes("kid")) return Baby;
-  if (n.includes("unisex")) return Users;
-  if (n.includes("men")) return User;
-  if (n.includes("charger") || n.includes("cable")) return PlugZap;
-  if (n.includes("power")) return BatteryCharging;
-  if (n.includes("audio")) return Headphones;
-  if (n.includes("cover") || n.includes("protector")) return ShieldCheck;
-  if (n.includes("holder") || n.includes("stand")) return Grip;
-  if (n.includes("watch")) return Watch;
-  if (n.includes("glass") || n.includes("eye")) return Glasses;
-  if (n.includes("wallet")) return Wallet;
-  if (n.includes("bag")) return Briefcase;
-  if (n.includes("mobile") || n.includes("phone")) return Smartphone;
-  if (n.includes("shirt") || n.includes("fashion")) return Shirt;
+  if (n.includes("women")) return ICON_WOMAN;
+  if (n.includes("kid")) return ICON_KIDS;
+  if (n.includes("unisex")) return ICON_UNISEX;
+  if (n.includes("men")) return ICON_MAN;
+  if (n.includes("charger") || n.includes("cable")) return ICON_CHARGER;
+  if (n.includes("power")) return ICON_POWERBANK;
+  if (n.includes("audio")) return ICON_HEADPHONES;
+  if (n.includes("cover") || n.includes("protector")) return ICON_PHONECASE;
+  if (n.includes("holder") || n.includes("stand")) return ICON_PHONEHOLDER;
+  if (n.includes("watch")) return ICON_WATCH;
+  if (n.includes("glass") || n.includes("eye")) return ICON_SUNGLASSES;
+  if (n.includes("wallet")) return ICON_WALLET;
+  if (n.includes("bag")) return ICON_HANDBAG;
+  if (n.includes("winter")) return ICON_HOODIE;
+  if (n.includes("shoe") || n.includes("sneaker")) return ICON_SNEAKERS;
+  if (n.includes("mobile") || n.includes("phone")) return ICON_SMARTPHONE;
+  if (n.includes("clothing") || n.includes("shirt") || n.includes("fashion")) return ICON_TSHIRT;
   return Tag;
 }
 
@@ -237,7 +231,9 @@ export default function CategoryPage() {
                 <button key={s.name} onClick={() => setSub(s.name === `All ${categoryName}` ? "" : s.name)}
                   className="flex flex-col items-center gap-1.5 shrink-0 group" aria-pressed={active}>
                   <span className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center bg-gradient-to-b from-neutral-600 via-neutral-900 to-black shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_10px_rgba(0,0,0,0.35)] transition ${active ? "ring-2 ring-neutral-900 ring-offset-2 ring-offset-[#d8d8dc]" : "ring-1 ring-white/50 group-hover:ring-neutral-700"}`}>
-                    <Icon size={24} className="text-neutral-100" strokeWidth={1.6} />
+                    {typeof Icon === "string"
+                      ? <img src={Icon} alt="" width={26} height={26} className="w-[26px] h-[26px]" />
+                      : <Icon size={24} className="text-neutral-100" strokeWidth={1.6} />}
                   </span>
                   <span className={`text-[11px] font-semibold ${active ? "text-neutral-900" : "text-neutral-600"}`}>{s.name}</span>
                 </button>
@@ -253,7 +249,7 @@ export default function CategoryPage() {
                 <Link to={`/category/Watches?sub=${gender}`}
                   className="flex flex-col items-center gap-1.5 shrink-0 group">
                   <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center bg-gradient-to-b from-neutral-600 via-neutral-900 to-black shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_10px_rgba(0,0,0,0.35)] transition ring-1 ring-white/50 group-hover:ring-neutral-700">
-                    <Watch size={24} className="text-neutral-100" strokeWidth={1.6} />
+                    <img src={ICON_WATCH} alt="" width={26} height={26} className="w-[26px] h-[26px]" />
                   </span>
                   <span className="text-[11px] font-semibold text-neutral-600">{gender} Watches</span>
                 </Link>
