@@ -65,6 +65,7 @@ import {
   ICON_IMG_WOMENSHOE,
   ICON_IMG_MAN4,
   ICON_IMG_WOMAN4,
+  ICON_IMG_WOMAN5,
   ICON_IMG_MENSHOE2,
   ICON_IMG_WOMENSHOE2,
 } from "../assets/iconImgAssets.js";
@@ -226,6 +227,7 @@ const DESIGN_IMAGES = {
   "icon-womenshoe.png": { buffer: decode(ICON_IMG_WOMENSHOE), type: "image/png" },
   "icon-man4.png": { buffer: decode(ICON_IMG_MAN4), type: "image/png" },
   "icon-woman4.png": { buffer: decode(ICON_IMG_WOMAN4), type: "image/png" },
+  "icon-woman5.png": { buffer: decode(ICON_IMG_WOMAN5), type: "image/png" },
   "icon-menshoe2.png": { buffer: decode(ICON_IMG_MENSHOE2), type: "image/png" },
   "icon-womenshoe2.png": { buffer: decode(ICON_IMG_WOMENSHOE2), type: "image/png" },
 };

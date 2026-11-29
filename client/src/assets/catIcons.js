@@ -3,7 +3,7 @@
 // (server/src/assets/iconImgAssets.js). Abdullah, 2026-11-29: proper
 // per-subcategory icons from Flaticon for every category, one style.
 export const ICON_MAN = "/design-img/icon-man4.png";
-export const ICON_WOMAN = "/design-img/icon-woman4.png";
+export const ICON_WOMAN = "/design-img/icon-woman5.png";
 export const ICON_KIDS = "/design-img/icon-kids3.png";
 export const ICON_UNISEX = "/design-img/icon-unisex.png";
 export const ICON_WATCH = "/design-img/icon-watch.png";
