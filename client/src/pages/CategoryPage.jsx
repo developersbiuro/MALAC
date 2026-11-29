@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
-  ChevronDown, Crown, LayoutGrid, Tag, Zap,
+  BatteryCharging, ChevronDown, Crown, LayoutGrid, PlugZap, Tag, Zap,
 } from "lucide-react";
 import api from "../api/client.js";
 import ProductCard from "../components/ProductCard.jsx";
@@ -9,7 +9,7 @@ import { HERO_SILK } from "../assets/hero.js";
 import { LOGO_MARK } from "../assets/logoMark.js";
 import {
   ICON_MAN, ICON_WOMAN, ICON_KIDS, ICON_UNISEX, ICON_WATCH, ICON_SUNGLASSES,
-  ICON_HANDBAG, ICON_WALLET, ICON_SMARTPHONE, ICON_CHARGER, ICON_POWERBANK,
+  ICON_HANDBAG, ICON_WALLET, ICON_SMARTPHONE,
   ICON_HEADPHONES, ICON_PHONECASE, ICON_PHONEHOLDER, ICON_TSHIRT, ICON_HOODIE,
   ICON_SNEAKERS,
 } from "../assets/catIcons.js";
@@ -41,8 +41,8 @@ function iconFor(name) {
   if (n.includes("kid")) return ICON_KIDS;
   if (n.includes("unisex")) return ICON_UNISEX;
   if (n.includes("men")) return ICON_MAN;
-  if (n.includes("charger") || n.includes("cable")) return ICON_CHARGER;
-  if (n.includes("power")) return ICON_POWERBANK;
+  if (n.includes("charger") || n.includes("cable")) return PlugZap; // Abdullah 2026-11-29: pehle wala (plug+bolt) sahi tha
+  if (n.includes("power")) return BatteryCharging; // Abdullah 2026-11-29: pehle wala (battery+bolt) sahi tha
   if (n.includes("audio")) return ICON_HEADPHONES;
   if (n.includes("cover") || n.includes("protector")) return ICON_PHONECASE;
   if (n.includes("holder") || n.includes("stand")) return ICON_PHONEHOLDER;
