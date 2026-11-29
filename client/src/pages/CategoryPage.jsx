@@ -11,7 +11,7 @@ import {
   ICON_MAN, ICON_WOMAN, ICON_KIDS, ICON_UNISEX, ICON_WATCH, ICON_SUNGLASSES,
   ICON_HANDBAG, ICON_WALLET, ICON_SMARTPHONE,
   ICON_HEADPHONES, ICON_PHONECASE, ICON_PHONEHOLDER, ICON_TSHIRT, ICON_HOODIE,
-  ICON_SNEAKERS, ICON_MEN_SHOE, ICON_WOMEN_SHOE,
+  ICON_SNEAKERS, ICON_MEN_SHOE, ICON_WOMEN_SHOE, ICON_WOMEN_CLOTH,
 } from "../assets/catIcons.js";
 import { useSeo } from "../utils/seo.js";
 import { usePublicSettings } from "../utils/usePublicSettings.js";
@@ -59,7 +59,12 @@ function iconFor(name, categoryName) {
     return ICON_SNEAKERS;
   }
   if (n.includes("mobile") || n.includes("phone")) return ICON_SMARTPHONE;
-  if (n.includes("clothing") || n.includes("shirt") || n.includes("fashion")) return ICON_TSHIRT;
+  if (n.includes("clothing") || n.includes("shirt") || n.includes("fashion")) {
+    // Abdullah 2026-11-29: Women's Clothing = dress icon (his pick), Men's stays t-shirt
+    const c = (categoryName || "").toLowerCase();
+    if (c.includes("women")) return ICON_WOMEN_CLOTH;
+    return ICON_TSHIRT;
+  }
   return Tag;
 }
 
