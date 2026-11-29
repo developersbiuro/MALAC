@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   Baby, BatteryCharging, Briefcase, ChevronDown, Crown, Grip, Headphones,
-  LayoutGrid, PlugZap, ShieldCheck, Shirt, Smartphone, Sparkles, Tag,
+  LayoutGrid, PlugZap, ShieldCheck, Shirt, Smartphone, Tag,
   User, Users, Wallet, Watch, Glasses, Zap,
 } from "lucide-react";
 import api from "../api/client.js";
@@ -26,9 +26,26 @@ const SORT_OPTIONS = [
   { value: "popular", label: "Most Sold" },
 ];
 
+// Woman figure icon in Lucide's stroke style (Abdullah, 2026-11-29):
+// the Women subcategory chip showed Sparkles while Men showed a person
+// (User) — "mens ka sahi hai, women ka sahi kro". Lucide has no female
+// figure, so this draws one with the same 24-grid / round-cap stroke
+// language as User: head, A-line dress, legs.
+function WomanIcon({ size = 24, strokeWidth = 2, className }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+      <circle cx="12" cy="4.9" r="2.5" />
+      <path d="M12 7.8 8 16.4h8L12 7.8Z" />
+      <path d="M10.1 16.4 9.4 21.4" />
+      <path d="M13.9 16.4 14.6 21.4" />
+    </svg>
+  );
+}
+
 function iconFor(name) {
   const n = (name || "").toLowerCase();
-  if (n.includes("women")) return Sparkles;
+  if (n.includes("women")) return WomanIcon;
   if (n.includes("kid")) return Baby;
   if (n.includes("unisex")) return Users;
   if (n.includes("men")) return User;
