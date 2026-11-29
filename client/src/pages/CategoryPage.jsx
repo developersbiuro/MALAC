@@ -243,7 +243,11 @@ export default function CategoryPage() {
                   className="flex flex-col items-center gap-1.5 shrink-0 group" aria-pressed={active}>
                   <span className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center bg-gradient-to-b from-neutral-600 via-neutral-900 to-black shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_10px_rgba(0,0,0,0.35)] transition ${active ? "ring-2 ring-neutral-900 ring-offset-2 ring-offset-[#d8d8dc]" : "ring-1 ring-white/50 group-hover:ring-neutral-700"}`}>
                     {typeof Icon === "string"
-                      ? <img src={Icon} alt="" width={26} height={26} className="w-[26px] h-[26px]" />
+                      ? (Icon === ICON_MEN_SHOE
+                        // Wide glyph (shoe profile): a 26px square box made it look tiny
+                        // next to the tall icons (Abdullah, 2026-11-29) — render it wide.
+                        ? <img src={Icon} alt="" width={44} height={22} className="w-[44px] h-[22px] object-contain" />
+                        : <img src={Icon} alt="" width={26} height={26} className="w-[26px] h-[26px]" />)
                       : <Icon size={24} className="text-neutral-100" strokeWidth={1.6} />}
                   </span>
                   <span className={`text-[11px] font-semibold ${active ? "text-neutral-900" : "text-neutral-600"}`}>{s.name}</span>

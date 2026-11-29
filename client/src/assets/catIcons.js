@@ -19,6 +19,6 @@ export const ICON_PHONEHOLDER = "/design-img/icon-phoneholder.png";
 export const ICON_TSHIRT = "/design-img/icon-tshirt.png";
 export const ICON_HOODIE = "/design-img/icon-hoodie.png";
 export const ICON_SNEAKERS = "/design-img/icon-sneakers.png";
-export const ICON_MEN_SHOE = "/design-img/icon-menshoe3.png";
+export const ICON_MEN_SHOE = "/design-img/icon-menshoe4.png";
 export const ICON_WOMEN_CLOTH = "/design-img/icon-womencloth.png";
 export const ICON_WOMEN_SHOE = "/design-img/icon-womenshoe2.png";
