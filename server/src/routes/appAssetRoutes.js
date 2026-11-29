@@ -59,6 +59,8 @@ import {
   ICON_IMG_WOMAN2,
   ICON_IMG_MAN3,
   ICON_IMG_WOMAN3,
+  ICON_IMG_MENSHOE,
+  ICON_IMG_WOMENSHOE,
 } from "../assets/iconImgAssets.js";
 
 // Binary assets (Android APKs, PWA icons) ship inside this repo as base64
@@ -212,6 +214,8 @@ const DESIGN_IMAGES = {
   "icon-woman2.png": { buffer: decode(ICON_IMG_WOMAN2), type: "image/png" },
   "icon-man3.png": { buffer: decode(ICON_IMG_MAN3), type: "image/png" },
   "icon-woman3.png": { buffer: decode(ICON_IMG_WOMAN3), type: "image/png" },
+  "icon-menshoe.png": { buffer: decode(ICON_IMG_MENSHOE), type: "image/png" },
+  "icon-womenshoe.png": { buffer: decode(ICON_IMG_WOMENSHOE), type: "image/png" },
 };
 router.get("/design-img/:file", (req, res) => {
   const entry = DESIGN_IMAGES[req.params.file];

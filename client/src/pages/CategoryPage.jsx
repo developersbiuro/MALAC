@@ -11,7 +11,7 @@ import {
   ICON_MAN, ICON_WOMAN, ICON_KIDS, ICON_UNISEX, ICON_WATCH, ICON_SUNGLASSES,
   ICON_HANDBAG, ICON_WALLET, ICON_SMARTPHONE,
   ICON_HEADPHONES, ICON_PHONECASE, ICON_PHONEHOLDER, ICON_TSHIRT, ICON_HOODIE,
-  ICON_SNEAKERS,
+  ICON_SNEAKERS, ICON_MEN_SHOE, ICON_WOMEN_SHOE,
 } from "../assets/catIcons.js";
 import { useSeo } from "../utils/seo.js";
 import { usePublicSettings } from "../utils/usePublicSettings.js";
@@ -35,7 +35,7 @@ const SORT_OPTIONS = [
 // for EVERY subcategory. Before this, unmatched names fell back to a
 // generic price-tag (Clothing / Shoes / Winter Collection all showed a
 // tag) and Women showed Sparkles next to Men's person icon.
-function iconFor(name) {
+function iconFor(name, categoryName) {
   const n = (name || "").toLowerCase();
   if (n.includes("women")) return ICON_WOMAN;
   if (n.includes("kid")) return ICON_KIDS;
@@ -51,7 +51,13 @@ function iconFor(name) {
   if (n.includes("wallet")) return ICON_WALLET;
   if (n.includes("bag")) return ICON_HANDBAG;
   if (n.includes("winter")) return ICON_HOODIE;
-  if (n.includes("shoe") || n.includes("sneaker")) return ICON_SNEAKERS;
+  if (n.includes("shoe") || n.includes("sneaker")) {
+    // Abdullah 2026-11-29: Men's Shoes me men shoe, Women's Shoes me women shoe (heel)
+    const c = (categoryName || "").toLowerCase();
+    if (c.includes("women")) return ICON_WOMEN_SHOE;
+    if (c.includes("men")) return ICON_MEN_SHOE;
+    return ICON_SNEAKERS;
+  }
   if (n.includes("mobile") || n.includes("phone")) return ICON_SMARTPHONE;
   if (n.includes("clothing") || n.includes("shirt") || n.includes("fashion")) return ICON_TSHIRT;
   return Tag;
@@ -226,7 +232,7 @@ export default function CategoryPage() {
           <div className="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar justify-start sm:justify-center">
             {[{ name: `All ${categoryName}` }, ...subs].map((s) => {
               const active = sub === (s.name === `All ${categoryName}` ? "" : s.name);
-              const Icon = s.name === `All ${categoryName}` ? LayoutGrid : iconFor(s.name);
+              const Icon = s.name === `All ${categoryName}` ? LayoutGrid : iconFor(s.name, categoryName);
               return (
                 <button key={s.name} onClick={() => setSub(s.name === `All ${categoryName}` ? "" : s.name)}
                   className="flex flex-col items-center gap-1.5 shrink-0 group" aria-pressed={active}>
