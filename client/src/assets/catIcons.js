@@ -2,8 +2,8 @@
 // recoloured white and served by the API at /design-img/icon-*.png
 // (server/src/assets/iconImgAssets.js). Abdullah, 2026-11-29: proper
 // per-subcategory icons from Flaticon for every category, one style.
-export const ICON_MAN = "/design-img/icon-man.png";
-export const ICON_WOMAN = "/design-img/icon-woman.png";
+export const ICON_MAN = "/design-img/icon-man2.png";
+export const ICON_WOMAN = "/design-img/icon-woman2.png";
 export const ICON_KIDS = "/design-img/icon-kids.png";
 export const ICON_UNISEX = "/design-img/icon-unisex.png";
 export const ICON_WATCH = "/design-img/icon-watch.png";

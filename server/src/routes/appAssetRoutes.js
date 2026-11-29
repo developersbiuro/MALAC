@@ -55,6 +55,8 @@ import {
   ICON_IMG_TSHIRT,
   ICON_IMG_HOODIE,
   ICON_IMG_SNEAKERS,
+  ICON_IMG_MAN2,
+  ICON_IMG_WOMAN2,
 } from "../assets/iconImgAssets.js";
 
 // Binary assets (Android APKs, PWA icons) ship inside this repo as base64
@@ -202,6 +204,10 @@ const DESIGN_IMAGES = {
   "icon-tshirt.png": { buffer: decode(ICON_IMG_TSHIRT), type: "image/png" },
   "icon-hoodie.png": { buffer: decode(ICON_IMG_HOODIE), type: "image/png" },
   "icon-sneakers.png": { buffer: decode(ICON_IMG_SNEAKERS), type: "image/png" },
+  // v2 Men/Women — Abdullah's own Flaticon picks (2026-11-29). New file
+  // names because icon-man.png / icon-woman.png are cached immutable.
+  "icon-man2.png": { buffer: decode(ICON_IMG_MAN2), type: "image/png" },
+  "icon-woman2.png": { buffer: decode(ICON_IMG_WOMAN2), type: "image/png" },
 };
 router.get("/design-img/:file", (req, res) => {
   const entry = DESIGN_IMAGES[req.params.file];
