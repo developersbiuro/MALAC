@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
@@ -134,6 +134,20 @@ export default function App() {
       if (ref) sessionStorage.setItem("malac_ref", ref);
     } catch { /* ignore */ }
   }, [search]);
+  // Google Analytics 4 (G-08DGLD2WHN): the base snippet in index.html
+  // counts the first page load; every SPA navigation after that fires
+  // its own page_view here (first run skipped to avoid double-count).
+  const gaFirstRun = useRef(true);
+  useEffect(() => {
+    if (gaFirstRun.current) { gaFirstRun.current = false; return; }
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "page_view", {
+        page_path: pathname + search,
+        page_location: window.location.href,
+        page_title: document.title,
+      });
+    }
+  }, [pathname, search]);
   // Every navigation starts at the TOP of the new page (Abdullah,
   // 2026-11-17: after a refresh the browser's own scroll restoration
   // dropped him mid-page, because it restored the old position while
