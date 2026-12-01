@@ -19,6 +19,7 @@ import whatsappRoutes from "./routes/whatsappRoutes.js";
 import sitemapRoutes from "./routes/sitemapRoutes.js";
 import prerenderRoutes from "./routes/prerenderRoutes.js";
 import feedRoutes from "./routes/feedRoutes.js";
+import podcastRoutes from "./routes/podcastRoutes.js";
 import assistantRoutes from "./routes/assistantRoutes.js";
 import pushRoutes from "./routes/pushRoutes.js";
 import appAssetRoutes from "./routes/appAssetRoutes.js";
@@ -159,6 +160,10 @@ app.use(sitemapRoutes);
 // Merchant Center product feed at /google-feed.xml — same outside-the-gate
 // mounting and always-200 reasoning as the sitemap.
 app.use(feedRoutes);
+// Podcast RSS feed at /podcast.xml (+ /podcast-cover.jpg) — same
+// outside-the-gate mounting; the handler is fully static and always
+// answers 200 so Spotify/Apple fetchers never hit the DB gate.
+app.use(podcastRoutes);
 // Prerendered public pages (/shop, /product/:slug, /about, /faq, /blog,
 // /terms, /policy — routed here by vercel.json): the SPA shell with the
 // route's own canonical/meta and real content for search engines, after

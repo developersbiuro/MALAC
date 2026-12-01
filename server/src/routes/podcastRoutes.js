@@ -1,0 +1,121 @@
+import { Router } from "express";
+import { PODCAST_COVER_B64 } from "../assets/podcastCoverAsset.js";
+
+// MALAC podcast RSS feed (GET /podcast.xml) + its cover art
+// (GET /podcast-cover.jpg).
+//
+// The show "Online Shopping in Pakistan with MALAC" is produced as
+// audio episodes hosted on Muse's podcast media URLs; this feed is
+// the store-owned RSS that podcast directories (Spotify, Apple)
+// actually require: it carries the itunes author + owner email
+// fields that Muse's own generated feed omits (Spotify for Creators
+// rejected that feed on 2026-12-01 for exactly those two fields).
+// Mounted OUTSIDE the /api database-readiness gate in app.js (same
+// as the sitemap and the Merchant feed): directory fetchers must
+// always get a 200, and this handler never touches the DB.
+// New episodes are added to EPISODES below when they are published.
+const SITE_URL = "https://www.malac.pp.ua";
+const FEED_URL = `${SITE_URL}/podcast.xml`;
+const COVER_URL = `${SITE_URL}/podcast-cover.jpg`;
+
+const SHOW = {
+  title: "Online Shopping in Pakistan with MALAC",
+  author: "Muhammad Abdullah",
+  ownerName: "Muhammad Abdullah",
+  ownerEmail: "developersbiuro@gmail.com",
+  description:
+    "Practical guides to shopping online in Pakistan: trusted stores, cash on delivery, fashion, watches, eyewear, bags and mobile accessories. From MALAC (M.A Luxury Apparel Collection), Faisalabad — malac.pp.ua",
+  language: "en",
+  category: "Business",
+  subCategory: "Marketing",
+};
+
+const EPISODES = [
+  {
+    title: "Online Shopping in Pakistan: A Smart Shopper's Guide",
+    description:
+      "A practical guide to shopping online in Pakistan with confidence: how to spot a trustworthy store, cash on delivery, delivery charges and free-delivery thresholds, flash sales, order tracking, and how to choose watches, sunglasses and mobile accessories. Featuring MALAC (M.A Luxury Apparel Collection), Faisalabad — malac.pp.ua",
+    audioUrl:
+      "https://muse.ai/podcasts/media/1460519560458552/6c4598a3-a7f9-4f2f-b37d-50e89ec91134/ep-30011d25-3ea0-4dd8-a0fa-1bdf38227c55.mp3",
+    audioBytes: 2968446,
+    duration: "6:08",
+    pubDate: "Tue, 01 Dec 2026 15:25:00 GMT",
+    guid: "malac-podcast-ep1-2026-12-01",
+    episode: 1,
+  },
+];
+
+const router = Router();
+
+const esc = (s) =>
+  String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+function itemXml(e) {
+  return [
+    `    <item>`,
+    `      <title>${esc(e.title)}</title>`,
+    `      <description>${esc(e.description)}</description>`,
+    `      <link>${SITE_URL}/</link>`,
+    `      <guid isPermaLink="false">${esc(e.guid)}</guid>`,
+    `      <pubDate>${e.pubDate}</pubDate>`,
+    `      <enclosure url="${esc(e.audioUrl)}" length="${e.audioBytes}" type="audio/mpeg"/>`,
+    `      <itunes:title>${esc(e.title)}</itunes:title>`,
+    `      <itunes:summary>${esc(e.description)}</itunes:summary>`,
+    `      <itunes:duration>${e.duration}</itunes:duration>`,
+    `      <itunes:episode>${e.episode}</itunes:episode>`,
+    `      <itunes:explicit>false</itunes:explicit>`,
+    `    </item>`,
+  ].join("\n");
+}
+
+router.get("/podcast.xml", (req, res) => {
+  const xml =
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">\n` +
+    `  <channel>\n` +
+    `    <title>${esc(SHOW.title)}</title>\n` +
+    `    <link>${SITE_URL}/</link>\n` +
+    `    <atom:link href="${FEED_URL}" rel="self" type="application/rss+xml"/>\n` +
+    `    <language>${SHOW.language}</language>\n` +
+    `    <copyright>Copyright ${new Date().getFullYear()} MALAC — M.A Luxury Apparel Collection</copyright>\n` +
+    `    <description>${esc(SHOW.description)}</description>\n` +
+    `    <itunes:author>${esc(SHOW.author)}</itunes:author>\n` +
+    `    <itunes:summary>${esc(SHOW.description)}</itunes:summary>\n` +
+    `    <itunes:owner>\n` +
+    `      <itunes:name>${esc(SHOW.ownerName)}</itunes:name>\n` +
+    `      <itunes:email>${esc(SHOW.ownerEmail)}</itunes:email>\n` +
+    `    </itunes:owner>\n` +
+    `    <itunes:image href="${COVER_URL}"/>\n` +
+    `    <itunes:category text="${SHOW.category}">\n` +
+    `      <itunes:category text="${SHOW.subCategory}"/>\n` +
+    `    </itunes:category>\n` +
+    `    <itunes:explicit>false</itunes:explicit>\n` +
+    EPISODES.map(itemXml).join("\n") +
+    `\n  </channel>\n</rss>\n`;
+
+  res.set({
+    "Content-Type": "application/rss+xml; charset=utf-8",
+    "Cache-Control": "public, max-age=3600",
+  });
+  res.send(xml);
+});
+
+router.get("/podcast-cover.jpg", (req, res) => {
+  try {
+    const buf = Buffer.from(PODCAST_COVER_B64, "base64");
+    res.set({
+      "Content-Type": "image/jpeg",
+      "Cache-Control": "public, immutable, max-age=31536000",
+    });
+    res.send(buf);
+  } catch {
+    // A bad asset must 503 its own route only, never take the API down.
+    res.status(503).send("cover unavailable");
+  }
+});
+
+export default router;

@@ -102,6 +102,18 @@
       }
     },
     {
+      "source": "/podcast.xml",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/podcast-cover.jpg",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
       "source": "/download/(.*)",
       "destination": {
         "service": "server"
