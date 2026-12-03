@@ -32,6 +32,18 @@ const SHOW = {
 
 const EPISODES = [
   {
+    title: "Winter Shopping in Pakistan: What to Buy First This December",
+    description:
+      "Winter shopping in Pakistan in December, in the right order: the everyday fleece layer first, one puffer jacket for real cold second, thermals and gloves as the quiet heroes, and a pashmina shawl as an over-layer — with live MALAC prices, cash on delivery and free delivery over Rs 3,000. Featuring MALAC (M.A Luxury Apparel Collection), Faisalabad — malac.pp.ua",
+    audioUrl:
+      "https://muse.ai/podcasts/media/1460519560458552/6c4598a3-a7f9-4f2f-b37d-50e89ec91134/ep-7eb72c0c-9192-40f9-ba34-22670f099ddb.mp3",
+    audioBytes: 2748606,
+    duration: "5:41",
+    pubDate: "Thu, 03 Dec 2026 08:20:00 GMT",
+    guid: "malac-podcast-ep2-2026-12-03",
+    episode: 2,
+  },
+  {
     title: "Online Shopping in Pakistan: A Smart Shopper's Guide",
     description:
       "A practical guide to shopping online in Pakistan with confidence: how to spot a trustworthy store, cash on delivery, delivery charges and free-delivery thresholds, flash sales, order tracking, and how to choose watches, sunglasses and mobile accessories. Featuring MALAC (M.A Luxury Apparel Collection), Faisalabad — malac.pp.ua",
