@@ -63,27 +63,6 @@ a:hover { text-decoration: underline; }
 
 const router = Router();
 
-// TEMPORARY diagnostic (2026-12-03): a minimal 3-URL sitemap with no
-// xml-stylesheet PI, used to bisect why Google Search Console reports
-// "Sitemap could not be read" for /sitemap.xml while every external
-// fetch returns valid XML. Remove once the GSC fetch issue is solved.
-router.get("/sitemap-test.xml", (req, res) => {
-  const today = new Date().toISOString().slice(0, 10);
-  const xml =
-    `<?xml version="1.0" encoding="UTF-8"?>\n` +
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    `  <url><loc>${SITE_URL}/</loc><lastmod>${today}</lastmod></url>\n` +
-    `  <url><loc>${SITE_URL}/shop</loc><lastmod>${today}</lastmod></url>\n` +
-    `  <url><loc>${SITE_URL}/about</loc><lastmod>${today}</lastmod></url>\n` +
-    `</urlset>\n`;
-  res.set({
-    "Content-Type": "application/xml; charset=utf-8",
-    "Cache-Control": "public, max-age=300",
-    "Content-Security-Policy": "default-src 'none'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
-  });
-  res.send(xml);
-});
-
 router.get("/sitemap.xsl", (req, res) => {
   res.set({
     "Content-Type": "text/xsl; charset=utf-8",

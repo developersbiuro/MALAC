@@ -90,12 +90,6 @@
       }
     },
     {
-      "source": "/sitemap-test.xml",
-      "destination": {
-        "service": "server"
-      }
-    },
-    {
       "source": "/sitemap.xsl",
       "destination": {
         "service": "server"
