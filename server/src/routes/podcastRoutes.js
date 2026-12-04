@@ -32,6 +32,18 @@ const SHOW = {
 
 const EPISODES = [
   {
+    title: "Gifts That Actually Get Used",
+    description:
+      "A December gift guide for Pakistan: gifts that get used every day, organised by budget — under Rs 1,500, under Rs 3,000 and under Rs 5,000 — with live MALAC prices, a bundling tip that crosses the free-delivery threshold, and the one timing warning for imported gifts. Featuring MALAC (M.A Luxury Apparel Collection), Faisalabad — malac.pp.ua",
+    audioUrl:
+      "https://muse.ai/podcasts/media/1460519560458552/6c4598a3-a7f9-4f2f-b37d-50e89ec91134/ep-908f36eb-23b6-4ae4-919c-15ff11b60a84.mp3",
+    audioBytes: 2818494,
+    duration: "5:49",
+    pubDate: "Fri, 04 Dec 2026 11:45:00 GMT",
+    guid: "malac-podcast-ep3-2026-12-04",
+    episode: 3,
+  },
+  {
     title: "Winter Shopping in Pakistan: What to Buy First This December",
     description:
       "Winter shopping in Pakistan in December, in the right order: the everyday fleece layer first, one puffer jacket for real cold second, thermals and gloves as the quiet heroes, and a pashmina shawl as an over-layer — with live MALAC prices, cash on delivery and free delivery over Rs 3,000. Featuring MALAC (M.A Luxury Apparel Collection), Faisalabad — malac.pp.ua",
