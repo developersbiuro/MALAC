@@ -32,6 +32,18 @@ const SHOW = {
 
 const EPISODES = [
   {
+    title: "5 Online Shopping Mistakes Pakistanis Make",
+    description:
+      "The five mistakes almost everyone in Pakistan makes when shopping online — buying on price alone, ignoring the delivery note, ordering the wrong size, paying delivery on small orders instead of bundling past Rs 3,000, and forgetting WELCOME10 and the seven-day returns window — each with a real MALAC example and a live price. Featuring MALAC (M.A Luxury Apparel Collection), Faisalabad — malac.pp.ua",
+    audioUrl:
+      "https://muse.ai/podcasts/media/1460519560458552/6c4598a3-a7f9-4f2f-b37d-50e89ec91134/ep-1116c875-e83e-4d9b-b8c8-bbb19646ec64.mp3",
+    audioBytes: 2724030,
+    duration: "5:38",
+    pubDate: "Sat, 05 Dec 2026 08:36:00 GMT",
+    guid: "malac-podcast-ep4-2026-12-05",
+    episode: 4,
+  },
+  {
     title: "Gifts That Actually Get Used",
     description:
       "A December gift guide for Pakistan: gifts that get used every day, organised by budget — under Rs 1,500, under Rs 3,000 and under Rs 5,000 — with live MALAC prices, a bundling tip that crosses the free-delivery threshold, and the one timing warning for imported gifts. Featuring MALAC (M.A Luxury Apparel Collection), Faisalabad — malac.pp.ua",
