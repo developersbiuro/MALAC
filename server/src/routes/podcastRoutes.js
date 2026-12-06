@@ -32,6 +32,18 @@ const SHOW = {
 
 const EPISODES = [
   {
+    title: "Best Buys Under Rs 2,000 in Pakistan",
+    description:
+      "MALAC's best products under Rs 2,000, one strong pick per category: a 3-in-1 fast charging cable and metal phone holder for the desk, budget TWS earbuds with a step-up option, leather winter gloves and a pashmina shawl, watches that look expensive, and everyday carry — plus the bundle maths that crosses the free-delivery threshold and the delivery-note warning for imported items. Featuring MALAC (M.A Luxury Apparel Collection), Faisalabad — malac.pp.ua",
+    audioUrl:
+      "https://muse.ai/podcasts/media/1460519560458552/6c4598a3-a7f9-4f2f-b37d-50e89ec91134/ep-a5ebb87e-7b02-4dea-b546-5829415a5c96.mp3",
+    audioBytes: 2873982,
+    duration: "5:56",
+    pubDate: "Sun, 06 Dec 2026 09:47:00 GMT",
+    guid: "malac-podcast-ep5-2026-12-06",
+    episode: 5,
+  },
+  {
     title: "5 Online Shopping Mistakes Pakistanis Make",
     description:
       "The five mistakes almost everyone in Pakistan makes when shopping online — buying on price alone, ignoring the delivery note, ordering the wrong size, paying delivery on small orders instead of bundling past Rs 3,000, and forgetting WELCOME10 and the seven-day returns window — each with a real MALAC example and a live price. Featuring MALAC (M.A Luxury Apparel Collection), Faisalabad — malac.pp.ua",
