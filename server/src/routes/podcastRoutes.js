@@ -32,6 +32,18 @@ const SHOW = {
 
 const EPISODES = [
   {
+    title: "How to Choose a Watch Online in Pakistan",
+    description:
+      "How to choose a watch online in Pakistan: start with who wears it, then chain or leather strap, then dial size — with MALAC picks for men, women and couples at every budget, from the Rs 1,050 digital gold crystal watch to the Rs 24,999 MALAC Signature watch, plus the bundle maths that crosses the free-delivery threshold and the delivery-note warning for the two watches with no promised delivery time. Featuring MALAC (M.A Luxury Apparel Collection), Faisalabad — malac.pp.ua",
+    audioUrl:
+      "https://muse.ai/podcasts/media/1460519560458552/6c4598a3-a7f9-4f2f-b37d-50e89ec91134/ep-96461fe4-d16e-4122-921f-db8a38df5914.mp3",
+    audioBytes: 3482622,
+    duration: "7:12",
+    pubDate: "Mon, 07 Dec 2026 08:56:00 GMT",
+    guid: "malac-podcast-ep6-2026-12-07",
+    episode: 6,
+  },
+  {
     title: "Best Buys Under Rs 2,000 in Pakistan",
     description:
       "MALAC's best products under Rs 2,000, one strong pick per category: a 3-in-1 fast charging cable and metal phone holder for the desk, budget TWS earbuds with a step-up option, leather winter gloves and a pashmina shawl, watches that look expensive, and everyday carry — plus the bundle maths that crosses the free-delivery threshold and the delivery-note warning for imported items. Featuring MALAC (M.A Luxury Apparel Collection), Faisalabad — malac.pp.ua",
