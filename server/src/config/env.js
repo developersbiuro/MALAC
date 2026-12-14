@@ -1,5 +1,10 @@
 import dotenv from "dotenv";
-dotenv.config({ path: new URL("../../../.env", import.meta.url).pathname });
+import { fileURLToPath } from "url";
+// fileURLToPath (not URL.pathname): on Windows, pathname is "/D:/.../.env"
+// (leading slash), which silently fails to load — the root .env was never
+// read on Windows PCs and every setting fell back to its local default.
+// fileURLToPath returns a correct native path on Windows and Linux alike.
+dotenv.config({ path: fileURLToPath(new URL("../../../.env", import.meta.url)) });
 dotenv.config(); // also allow server/.env
 
 export const env = {
@@ -33,6 +38,14 @@ export const env = {
     pass: process.env.SMTP_PASS || "",
   },
   whatsapp: {
+    // OWNER DECISION 2026-12-14: "card rehne do template bnd kr do" —
+    // WhatsApp TEMPLATE sends (OTP + order notices) are OFF because Meta
+    // charges per delivered template (~$0.015/OTP) and the owner does
+    // not want that spend. The Meta card stays attached and the number
+    // stays connected; only sending stops. Default OFF: sends resume
+    // ONLY if WHATSAPP_TEMPLATES_ENABLED=true is set in the deployment
+    // environment (and the client WhatsApp options are restored).
+    templatesEnabled: process.env.WHATSAPP_TEMPLATES_ENABLED === "true",
     accessToken: process.env.WHATSAPP_ACCESS_TOKEN || "",
     phoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID || "",
     senderNumber: process.env.WHATSAPP_SENDER_NUMBER || "+923236016684",

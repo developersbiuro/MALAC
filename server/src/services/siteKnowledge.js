@@ -19,10 +19,10 @@ CATEGORIES (the store has exactly these six):
 
 ACCOUNTS & ORDERING:
 - Browsing is free without an account, but an account is required to use the cart, wishlist, order tracking, chat, and to place an order.
-- Sign-up is one of three ways: mobile number + password (verified by a WhatsApp OTP), email + password (verified by an email OTP), or Continue with Google. Sign-in accepts the email or the phone number with the password.
+- Sign-up is one of two ways: email + password (verified by an email OTP), or Continue with Google. Phone sign-up / WhatsApp OTP is turned off. Sign-in accepts the email or the phone number with the password (existing phone-verified customers keep signing in with phone + password), an email OTP code, or Google.
 - To order: add items to the cart, open checkout, confirm the delivery address saved on the account (a saved address is applied automatically), pick a payment method, and place the order. A checkout email address is required on every order. The team then confirms the order, packs it and hands it to the courier; the customer can follow every step from My Orders.
 - Every order gets an order ID like MLC-XXXXXX. Order statuses the customer sees: Pending, Processing (the team has confirmed/packed it), Shipped, Out for Delivery, Delivered, Cancelled, Returned.
-- Customers are notified at the big moments — order placed, shipped, out for delivery, delivered — by app notification, email and WhatsApp.
+- Customers are notified at the big moments — order placed, shipped, out for delivery, delivered — by app notification and email. (WhatsApp order messages are turned off.)
 - Forgotten password: the Login page's "Forgot password" sends a reset link by email. In Profile Settings (My Account) the customer can change their name, password and saved addresses, and can change their email or phone number after an OTP verification.
 
 PAYMENT (full rules):
@@ -71,7 +71,7 @@ PRIVACY (short version of the published policy):
 HOW TO DO EVERYTHING ON THE WEBSITE (when a customer asks how or where to do something, give these exact steps, in order — the phone layout has a bottom bar with Home, Categories, Track Order, Cart and Account; on a computer the same things are in the top header):
 - Change or add a delivery address: (1) Neeche "Account" tab kholein (computer par upar "Your Account"). (2) "Profile Settings" par jayein. (3) Address Book me apna saved address edit karein ya naya address add karke save kar dein. (4) Checkout par saved address khud apply ho jata hai — wahan bhi order se pehle address confirm/change kar sakte hain.
 - Change name or password: Account → Profile Settings → name badal kar save karein, ya password wale hisse se naya password set karein.
-- Change email or phone number: Account → Profile Settings → email/phone change karein → wahan ek OTP ayega (email par email OTP, phone par WhatsApp OTP) → OTP darj karne se change confirm ho jata hai.
+- Change email: Account → Profile Settings → email change karein → naye email par OTP ayega → OTP darj karne se change confirm ho jata hai. Phone number change abhi available nahi hai.
 - Password bhool jayein: Login page → "Forgot password" → apna email dein → email me aya link khol kar naya password bana lein (link 60 minute valid hota hai).
 - Order track karna: Neeche "Track Order" tab (ya upar header me Track Order) → apna Order ID (MLC-XXXXXX) ya order wala phone number likhein → order ki mojooda status aur tafseel khul jayegi. Signed-in customers "My Orders" me apne tamam orders bhi dekh sakte hain.
 - Order cancel karna: Account → My Orders → jo order cancel karna hai use kholein → "Cancel Order" button → wajah select karke confirm kar dein. Ye sirf Pending ya Processing status par hota hai; parcel ship ho jaye to cancel nahi hota.
@@ -87,7 +87,7 @@ HOW TO DO EVERYTHING ON THE WEBSITE (when a customer asks how or where to do som
 - Policies parhna: Page ke neeche (footer) me Terms, Policy (Privacy), FAQ aur About ke links hain; Blog bhi footer aur header se khulta hai.
 
 COMMON PROBLEMS & THEIR SOLUTIONS (troubleshooting — har aam masle ka hal):
-- OTP nahi aa raha: Email OTP ke liye inbox ke sath Spam/Junk folder bhi check karein, 1–2 minute intezar karke "resend" kar sakte hain. WhatsApp OTP ke liye ye pakka karein ke number wahi hai jo account par hai aur WhatsApp us par active hai. Phir bhi na aye to WhatsApp support (+92 323 6016684) par rabta karein.
+- OTP nahi aa raha: Email OTP ke liye inbox ke sath Spam/Junk folder bhi check karein, 1–2 minute intezar karke "resend" kar sakte hain. WhatsApp OTP band hai — code sirf email par aata hai. Phir bhi masla ho to WhatsApp support (+92 323 6016684) par rabta karein.
 - Login nahi ho raha: Pehle ye check karein ke email ya phone number bilkul sahi likha hai aur password me koi ghalti nahi. Password bhool gaye hain to Login page par "Forgot password" se email link ke zariye naya password bana lein. Google se account banaya tha to "Continue with Google" hi use karein.
 - Order place nahi ho raha: Order ke liye login lazmi hai; checkout par email address dena bhi lazmi hai; delivery address save/chuna hua hona chahiye; aur advance payment wale tareeqe par screenshot upload karna lazmi hai. Ye teen cheezein puri hon to order place ho jata hai.
 - Coupon kaam nahi kar raha: Code bilkul sahi likhein (masalan WELCOME10). WELCOME10 sirf naye customer ke pehle order par hai; MALAC500 ke liye order Rs. 5,000 ya zyada ka hona chahiye; ek order par sirf ek coupon lagta hai; expired code nahi chalta.

@@ -9,7 +9,8 @@ import { useSeo } from "../utils/seo.js";
 
 // Customer login — three ways in:
 //  1) email OR phone + password (whichever the customer signed up with),
-//  2) one-time code by email / WhatsApp / SMS (no password needed),
+//  2) one-time code by email (WhatsApp code OFF since 2026-12-14 —
+//     owner decision, Meta per-template charges; password + Google stay),
 //  3) Continue with Google.
 // Supports ?redirect=/checkout so shoppers return to checkout after login.
 // (Staff do NOT sign in here — they use the Admin Login at /admin.)
@@ -157,14 +158,11 @@ export default function Login() {
         {method === "otp" && (step === 1 ? (
           <form onSubmit={request} className="space-y-3 mt-4">
             <div className="flex gap-2 text-sm">
-              {/* WhatsApp OTP restored 2026-11-24 (audit L8): the
-                  2026-11-09 pause waited on Meta Business Verification,
-                  which completed 2026-11-10 — WhatsApp OTP has been
-                  live for signup and admin login ever since, on the
-                  same server plumbing this tab uses. SMS stays off:
-                  no SMS provider is configured, so the button would
-                  only strand customers. */}
-              {[["email", "Email"], ["whatsapp", "WhatsApp"]].map(([v, label]) => (
+              {/* WhatsApp OTP OFF since 2026-12-14 (owner decision:
+                  Meta charges per template message). Email code,
+                  password (incl. phone + password for existing
+                  phone-verified customers) and Google remain. */}
+              {[["email", "Email"]].map(([v, label]) => (
                 <button type="button" key={v} onClick={() => {
                   setChannel(v); setError("");
                   // The identifier box is shared across channels: drop a

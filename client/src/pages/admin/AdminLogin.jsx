@@ -114,7 +114,8 @@ export default function AdminLogin() {
         {view === "otp" && (step === 1 ? (
           <form onSubmit={request} className="space-y-3 mt-5">
             <div className="flex gap-2 text-sm">
-              {[["email", "Email"], ["whatsapp", "WhatsApp"], ["sms", "SMS"]].map(([v, label]) => (
+              {/* WhatsApp/SMS OTP OFF since 2026-12-14 (owner decision): staff use email code or password. */}
+              {[["email", "Email"]].map(([v, label]) => (
                 <button type="button" key={v} onClick={() => setChannel(v)}
                   className={`flex-1 border rounded py-2 ${channel === v ? "border-brand text-brand bg-brand-light" : ""}`}>{label}</button>
               ))}

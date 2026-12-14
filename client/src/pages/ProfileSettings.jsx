@@ -336,11 +336,15 @@ export default function ProfileSettings() {
                 <span className="text-xs font-medium text-gray-500">{row.label}{row.verified ? " (verified)" : ""}</span>
                 <p className="text-sm mt-0.5 break-all">{row.value}</p>
               </div>
-              {contactEdit !== row.kind && (
+              {contactEdit !== row.kind && (row.kind === "phone" ? (
+                // Phone change verified by WhatsApp code — OFF since
+                // 2026-12-14 (owner decision). Current number stays.
+                <span className="text-xs text-gray-400">Phone change is not available right now</span>
+              ) : (
                 <button type="button" onClick={() => openContactEdit(row.kind)} className="border border-cream-line rounded-full px-4 py-2 text-xs font-medium inline-flex items-center gap-1.5 hover:border-lux-amber">
                   <Pencil size={13} /> Change
                 </button>
-              )}
+              ))}
             </div>
           ))}
 

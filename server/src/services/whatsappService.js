@@ -34,7 +34,20 @@ export function toWhatsAppDigits(value) {
   return d;
 }
 
+// True only when the owner re-enables template sending (see env.js).
+export function whatsappTemplatesEnabled() {
+  return Boolean(env.whatsapp.templatesEnabled);
+}
+
 async function sendTemplateMessage({ to, templateName, lang, components }) {
+  // Kill switch (owner decision 2026-12-14): templates OFF by default.
+  // This is the single choke point — OTP and all order notices funnel
+  // through here, so no code path can reach ZapClaw/Meta while off.
+  if (!whatsappTemplatesEnabled()) {
+    const err = new Error("WhatsApp messages are turned off. Please use email instead.");
+    err.code = "WHATSAPP_TEMPLATES_DISABLED";
+    throw err;
+  }
   const { zapclawApiKey, senderNumber } = env.whatsapp;
   if (!zapclawApiKey) {
     const err = new Error("WhatsApp is not configured on the server");

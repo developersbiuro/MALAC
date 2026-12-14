@@ -2,7 +2,7 @@ import Notification from "../models/Notification.js";
 import User from "../models/User.js";
 import { sendPushToStaff, sendPushToUser, sendPushToAllCustomers } from "./pushService.js";
 import { sendEmail } from "./emailService.js";
-import { sendWhatsAppOrderConfirmation, sendWhatsAppOrderShipped, sendWhatsAppOrderDelivered } from "./whatsappService.js";
+import { sendWhatsAppOrderConfirmation, sendWhatsAppOrderShipped, sendWhatsAppOrderDelivered, whatsappTemplatesEnabled } from "./whatsappService.js";
 import { orderStatusEmail } from "./emailTemplates.js";
 
 // Order-event side effects, in one place: the customer's lifecycle email
@@ -96,6 +96,9 @@ async function pushCustomer(order, title, body) {
 // the utility template still in review) is logged, never surfaced — an
 // order must never fail because a message could not be sent.
 async function whatsappCustomer(order, name) {
+  // WhatsApp templates OFF (owner decision 2026-12-14): skip silently;
+  // email + push above already notified the customer.
+  if (!whatsappTemplatesEnabled()) return;
   try {
     const phone = order.address?.phone || "";
     if (!phone) return;
@@ -113,6 +116,9 @@ async function whatsappCustomer(order, name) {
 // and Meta rejects blank parameters, so a shipment without tracking
 // simply skips WhatsApp (email + push still go). Best-effort.
 async function whatsappShipped(order, name) {
+  // WhatsApp templates OFF (owner decision 2026-12-14): skip silently;
+  // email + push above already notified the customer.
+  if (!whatsappTemplatesEnabled()) return;
   try {
     const phone = order.address?.phone || "";
     if (!phone || !order.courier || !order.trackingId) return;
@@ -127,6 +133,9 @@ async function whatsappShipped(order, name) {
 
 // Delivered notice on WhatsApp (owner's ask, 2026-11-12). Best-effort.
 async function whatsappDelivered(order, name) {
+  // WhatsApp templates OFF (owner decision 2026-12-14): skip silently;
+  // email + push above already notified the customer.
+  if (!whatsappTemplatesEnabled()) return;
   try {
     const phone = order.address?.phone || "";
     if (!phone) return;

@@ -13,6 +13,7 @@ import { isVerifiedCustomer } from "../utils/verification.js";
 import { effectivePermissions } from "../utils/permissions.js";
 import { generateReferralCode, resolveReferrer, ensureReferralCode, hasFreeFirstShipping, issueSignupReward } from "../services/referralService.js";
 import { requestOtp, verifyOtp } from "../services/otpService.js";
+import { whatsappTemplatesEnabled } from "../services/whatsappService.js";
 import { loginLockStatus, recordLoginFailure, clearLoginFailures } from "../utils/loginGuard.js";
 import { verifyGoogleCredential } from "../services/googleAuthService.js";
 import { createResetRequest, RESET_TOKEN_TTL_MINUTES } from "../services/passwordResetService.js";
@@ -116,6 +117,16 @@ export const signupStart = asyncHandler(async (req, res) => {
   if (phoneLast10(phone).length < 10) {
     return res.status(400).json({ message: "Please enter a valid phone number" });
   }
+  // WhatsApp templates OFF (owner decision 2026-12-14): phone sign-up
+  // verified by WhatsApp code, so it cannot complete — steer to the
+  // working methods instead of issuing a code that never arrives.
+  // (SMS channel stays allowed only if a provider is ever configured.)
+  if (req.body.channel !== "sms" && !whatsappTemplatesEnabled()) {
+    return res.status(400).json({
+      code: "WHATSAPP_TEMPLATES_DISABLED",
+      message: "Phone sign-up is turned off. Please sign up with email or Continue with Google.",
+    });
+  }
   const channel = req.body.channel === "sms" ? "sms" : "whatsapp";
   const existing = await User.findOne({ phone });
   if (existing) return res.status(409).json({ message: "An account with this phone number already exists. Please log in." });
@@ -183,6 +194,17 @@ export const signupVerify = asyncHandler(async (req, res) => {
 // to email+password sign-in, kept working alongside it. --
 export const loginOtp = asyncHandler(async (req, res) => {
   const { identifier, channel = "email" } = req.body;
+  // WhatsApp templates OFF (owner decision 2026-12-14): answer before
+  // any account lookup — this reveals only that the channel is off,
+  // never whether the identifier has an account. Existing customers
+  // (incl. phone-verified) still sign in with phone/email + password,
+  // email code, or Google.
+  if (channel === "whatsapp" && !whatsappTemplatesEnabled()) {
+    return res.status(400).json({
+      code: "WHATSAPP_TEMPLATES_DISABLED",
+      message: "WhatsApp code is turned off. Please use email code, your password, or Continue with Google.",
+    });
+  }
   const user = await User.findOne(channel === "email" ? { email: identifier } : phoneIdentifierLookup(identifier));
   // No account: answer with the SAME success shape as a real send (and
   // create/send nothing) so this endpoint cannot be used to enumerate
@@ -764,6 +786,12 @@ const OTP_CODE_INVALID = "Invalid or expired verification code";
 // sender's coded error (WHATSAPP_NOT_CONFIGURED) and folds the email
 // one into a "… OTP is not configured" message; both shapes land here.
 const otpSendFailure = (res, err, channelLabel) => {
+  if (err?.code === "WHATSAPP_TEMPLATES_DISABLED") {
+    return res.status(503).json({
+      code: "WHATSAPP_TEMPLATES_DISABLED",
+      message: "WhatsApp code is turned off, so phone change is not available right now. Your current number stays as it is.",
+    });
+  }
   if (err?.code?.endsWith("_NOT_CONFIGURED") || /is not configured/i.test(err?.message || "")) {
     return res.status(503).json({
       code: "OTP_NOT_CONFIGURED",

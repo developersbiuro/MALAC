@@ -9,9 +9,13 @@ import { useSeo } from "../utils/seo.js";
 
 // Sign-up, Daraz-style: the customer picks exactly ONE way and verifies
 // ONLY that one channel:
-//  1) Phone — name + phone + password, then the WhatsApp code
-//  2) Email — name + email + password, then the emailed code
-//  3) Continue with Google — account created instantly, no code at all
+//  1) Email — name + email + password, then the emailed code
+//  2) Continue with Google — account created instantly, no code at all
+// Phone sign-up (WhatsApp code) is OFF since 2026-12-14 at the owner's
+// decision (Meta charges per template message); the phone code paths
+// below stay dormant so it can be restored with the server flag
+// WHATSAPP_TEMPLATES_ENABLED=true. Existing phone-verified customers
+// still log in with phone + password.
 // The server creates the account only when the chosen code verifies.
 export default function Signup() {
   useSeo({ title: "Create Account — MALAC", robots: "noindex" });
@@ -23,7 +27,7 @@ export default function Signup() {
   // link (or was stashed by App when the link was first opened).
   const inviteRef = params.get("ref") || (() => { try { return sessionStorage.getItem("malac_ref") || ""; } catch { return ""; } })();
   const markGuidePending = () => { try { sessionStorage.setItem("malac_guide_pending", "1"); } catch { /* ignore */ } };
-  const [method, setMethod] = useState("phone"); // phone | email
+  const [method, setMethod] = useState("email"); // email (phone off since 2026-12-14)
   const [form, setForm] = useState({ name: "", email: "", phone: "", password: "" });
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -104,7 +108,6 @@ export default function Signup() {
         {step === "details" && (
           <form onSubmit={start} className="space-y-3 mt-4">
             <div className="flex gap-2">
-              {tabBtn("phone", "Phone")}
               {tabBtn("email", "Email")}
             </div>
             <input required placeholder="Full name" autoComplete="name" className={input} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />

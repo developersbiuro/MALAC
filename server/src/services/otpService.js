@@ -2,7 +2,7 @@ import crypto from "crypto";
 import OtpToken from "../models/OtpToken.js";
 import { sendEmail } from "./emailService.js";
 import { otpEmail } from "./emailTemplates.js";
-import { sendWhatsAppOtp } from "./whatsappService.js";
+import { sendWhatsAppOtp, whatsappTemplatesEnabled } from "./whatsappService.js";
 import { sendSms } from "./smsService.js";
 
 const OTP_TTL_MINUTES = 10;
@@ -22,6 +22,13 @@ function newCode() {
 // the account. `userId` (signed-in phone/email change flows only) binds
 // the token to the account that requested the change.
 export async function requestOtp({ identifier, channel, purpose = "signup", phone, pending, userId }) {
+  // WhatsApp templates OFF (owner decision 2026-12-14): fail before any
+  // token is stored, with a message that steers to the working channels.
+  if (channel === "whatsapp" && !whatsappTemplatesEnabled()) {
+    const err = new Error("WhatsApp code is turned off. Please use email code or Continue with Google.");
+    err.code = "WHATSAPP_TEMPLATES_DISABLED";
+    throw err;
+  }
   const code = newCode();
   await OtpToken.deleteMany({ identifier, channel, purpose, consumed: false });
   await OtpToken.create({
